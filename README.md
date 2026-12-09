@@ -1,0 +1,60 @@
+# 浙江大学信电学院本科毕业论文文献综述和开题报告 LaTeX 模板
+
+模板按 2026 年信电学院《本科生毕业论文（设计）文献综述和开题报告》Word 模板排版，包含封面、指导教师要求、目录、文献综述、开题报告、外文翻译、外文原文和考核表。[查看示例 PDF](main.pdf)
+
+同一格式的 Typst 版本见 [zju-isee-typst](https://github.com/xw-Soleil/zju-isee-typst)。
+
+## 填写与编译
+
+1. 在 `main.tex` 开头填写姓名、学号、指导教师、年级、专业、学院、论文题目和落款日期。
+2. 在 `contents/` 中替换各部分的示例正文。外文原文的 PDF 在 `contents/04_TransOriginal.tex` 中通过 `\OriginalFile` 指定，第一页与标题排在同一页，后续页自动插入。
+3. 使用 XeLaTeX 编译。
+
+本地安装 TeX Live 后，在仓库根目录运行：
+
+```sh
+latexmk -xelatex main.tex
+```
+
+使用 Overleaf 时，上传整个仓库，并在菜单中将编译器设为 XeLaTeX。
+
+## 字体
+
+- **仿宋（正文）**：按以下顺序查找，找到即使用：`assets/fonts/Fangsong.ttf`、macOS 上 Microsoft Word 自带的仿宋、系统已安装的 FangSong。都找不到时使用仓库自带的华文仿宋，字形与 Word 稿略有不同。
+- **宋体、黑体**：使用仓库自带的 `assets/fonts/SimSun.ttc` 和 `assets/fonts/SimHei.ttf`。
+- **西文**：Times New Roman。
+
+## 与 Word 模板的差异
+
+- **不插空白页。** Word 模板的分节符设为“奇数页”，导出 PDF 时会在各部分之间插入空白页。本模板各部分只另起一页。页眉按页码奇偶交替：奇数页右侧为论文题目，偶数页左侧为“浙江大学本科生毕业论文（设计）”。
+- **各部分标题高度一致。** Word 模板中“一、文献综述”与“二、开题报告”的标题位置和其他部分略有不同，本模板统一为同一高度。
+- **封面信息栏随内容换行。** 内容较长时只撑高所在一栏，四栏下划线等长。
+
+## 文件结构
+
+| 路径 | 内容 |
+|---|---|
+| `main.tex` | 入口文件，填写个人信息并按顺序引入各部分 |
+| `isee3in1.cls` | 版式、字体、页眉页脚和封面定义 |
+| `contents/00_Info.tex` | 指导教师要求页 |
+| `contents/01_Review.tex` | 文献综述 |
+| `contents/02_Report.tex` | 开题报告 |
+| `contents/03_Translate.tex` | 外文翻译 |
+| `contents/04_TransOriginal.tex` | 外文原文 |
+| `contents/05_Eval.tex` | 考核表 |
+| `refs/` | 文献综述和开题报告各自的 BibTeX 参考文献 |
+| `figs/` | 正文插图 |
+| `assets/` | 封面校名题字、校徽和字体 |
+
+## 说明
+
+本模板尽量还原学院 Word 模板，但 LaTeX 与 Word 的排版机制不同，无法保证完全一致。提交前请对照学院的最新要求自行检查。因使用本模板未通过格式检查，作者不承担责任。
+
+## 致谢
+
+- [cyc-987/zju-isee3in1-bachelor-thesis-template](https://github.com/cyc-987/zju-isee3in1-bachelor-thesis-template)：本模板在该仓库的基础上修改而来。
+- [SuperbRa1n/ISEE_LaTeX_3in1](https://github.com/SuperbRa1n/ISEE_LaTeX_3in1)：感谢前辈的仓库对我进行标题和目录格式的修改提供了参考和启发。
+
+## 许可证
+
+本项目沿用上游仓库的 [GPL-3.0 许可证](LICENSE)。`assets/figs/` 中的浙江大学校名题字和校徽版权归浙江大学所有。
