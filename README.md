@@ -6,25 +6,43 @@
 
 ## 更新记录
 
-### 2026-12-15　Bug 修复：段落跨页后，下一页第一行紧贴页眉横线
+**2026-12-15**
 
-- **问题**：每页第一行的基线位置（`\topskip`）沿用了 10pt 的默认值，比 Word 正文的行内位置高约 7bp。段落从上一页延续过来时，下一页第一行文字会紧贴页眉横线。以标题开头的页面不受影响，所以示例 PDF 中看不出来。
-- **修复**：`\topskip` 设为 16.95bp，与 Word 正文的行内位置一致，页首正文与页眉横线隔开约 6bp。示例 PDF 各页位置不变。
+- ![Fix][fix] 段落跨页后，下一页首行不再紧贴页眉横线。
+- ![New][new] 中文表格新增自适应列 `L`（左对齐）、`C`（居中）和 `R`（右对齐）。
+- ![Docs][docs] 开题报告的“进度安排”新增三线表示例。
 
-> 如果你在修复之前就复制了本模板，请更新 `isee3in1.cls` 和 `contents/00_Info.tex`。
+**2026-12-14**
 
-### 2026-12-15　新增：中文表格的自适应列 `L`、`C`、`R`
+- ![Fix][fix] 任务要求页填入完整日期后，“日”字不再换行。
+- ![New][new] 考核表可用 `\EvalDate` 单独设置日期，默认留空供答辩小组手写。
 
-- tabularx 自带的 `X` 列两端对齐，较窄的中文列会被拉开字距。新增 `L`（左对齐）、`C`（居中）、`R`（右对齐）三种列，用法与 `X` 相同，例如 `\begin{tabularx}{\linewidth}{lLL}`。
-- 开题报告的“进度安排”中增加了一个三线表示例。
+<details>
+<summary><strong>旧版模板需要更新哪些文件？</strong></summary>
 
-### 2026-12-14　Bug 修复：填写落款日期后“日”掉到下一行
+先备份已填写的内容，再按需合并以下改动。
 
-- **问题**：任务要求页的落款日期从固定位置开始排，右边只留了约 100bp。填写“2026年11月10日”这样的完整日期后放不下，“日”会换到下一行的最左边。
-- **修复**：落款日期改为右端对齐，日期写得越长越向左延伸，不再换行。不填日期时，位置与之前完全相同。
-- **新增 `\EvalDate`**：之前任务要求页和考核表共用 `\ReportDate`，填了任务要求页的日期，考核表的落款也会变成同一天。现在考核表改用单独的 `\EvalDate`，默认留空，由答辩小组手写。
+- **修复跨页间距**　更新 `isee3in1.cls` 和 `contents/00_Info.tex`。
+- **如果还没更新 12 月 14 日的日期修复**　另外更新 `contents/05_Eval.tex`，并在 `main.tex` 的 `\ReportDate` 定义后添加以下一行。
 
-> 如果你在修复之前就复制了本模板，请更新 `isee3in1.cls`、`contents/00_Info.tex`、`contents/05_Eval.tex`，并在 `main.tex` 中加上 `\EvalDate` 的定义。
+```tex
+\newcommand{\EvalDate}{年\hspace{24bp}月\hspace{24bp}日}
+```
+
+</details>
+
+<details>
+<summary>查看排版细节与表格用法</summary>
+
+- **跨页间距**　将 `\topskip` 从 `10pt` 调整为 `16.95bp`，续排正文首行与页眉横线的间距约为 `6bp`。以标题开头的示例页位置不变。
+- **中文表格**　`tabularx` 的 `X` 列默认两端对齐，窄列中的汉字间距容易被拉大。可用 `\begin{tabularx}{\linewidth}{lLL}` 让后两列左对齐并自动分配宽度。
+- **落款日期**　任务要求页的日期改为右对齐，日期越长越向左延伸。留空时位置不变。任务要求页仍用 `\ReportDate`，与考核表日期互相独立。
+
+</details>
+
+[fix]: https://img.shields.io/badge/Fix-c73746?style=flat-square
+[new]: https://img.shields.io/badge/New-228047?style=flat-square
+[docs]: https://img.shields.io/badge/Docs-7650ba?style=flat-square
 
 ## 填写与编译
 
