@@ -40,6 +40,24 @@
 
 \sampletext
 
+进度安排如表\ref{tab:plan}所示。这是一个三线表示例：列宽随表格宽度自动分配，较窄的中文列使用左对齐的 L 列。
+
+\begin{table}[htbp]
+    \centering
+    \caption{\ptheadingfont{研究进度安排}}
+    \label{tab:plan}
+    \begin{tabularx}{\linewidth}{lLL}
+        \toprule
+        时间 & 工作内容 & 预期成果 \\
+        \midrule
+        第1--2周 & 查阅文献，完成文献综述、外文翻译和开题报告 & 文献综述、外文翻译、开题报告 \\
+        第3--8周 & 搭建实验平台，实现基线方法并复现已有结果 & 可运行的基线系统 \\
+        第9--14周 & 提出并实现改进方法，完成对比实验和消融实验 & 实验结果与分析 \\
+        第15--16周 & 撰写毕业论文，准备答辩 & 毕业论文 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
 \subsubsection{预期目标}
 
 \sampletext

@@ -44,6 +44,9 @@
 % 页边距
 \geometry{papersize={595.32bp,841.92bp},top=72bp,bottom=72bp,
           left=89.9bp,right=89.9bp,headheight=24bp,headsep=0.2bp,footskip=25.8bp}
+% 每页第一行的基线位置。Word 正文（小四、1.5 倍行距）每行高 23.4pt，基线在行顶下方 16.95pt，
+% 页首正文因此与页眉横线隔开约 6pt。不设置时沿用 10pt 的默认值，段落跨页后首行会紧贴页眉横线。
+\setlength{\topskip}{16.95bp}
 % 首行缩进
 \setlength{\parindent}{2em}
 % 全局行距1.5
@@ -64,6 +67,11 @@
 \setCJKfamilyfont{simhei}{SimHei.ttf}[Path=assets/fonts/, AutoFakeBold=2.84645]
 \setCJKfamilyfont{simsun}{SimSun.ttc}[Path=assets/fonts/, AutoFakeBold=2.84645]
 % 图表设定
+% 自适应宽度的表格列，配合 tabularx 使用：L 左对齐，C 居中，R 右对齐。
+% tabularx 自带的 X 列两端对齐，较窄的中文列会被拉开字距，中文表格建议改用 L 列。
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \renewcommand{\thetable}{\arabic{subsection}.\arabic{table}}
 \renewcommand{\figurename}{\ptheadingfont{图}}
 \renewcommand{\tablename}{\ptheadingfont{表}}
