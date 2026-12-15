@@ -95,6 +95,8 @@
 \newcommand{\ptmainfont}[1]{{\CJKfamily{simsun}\setfont{5}{1}{#1}}} % 图表正文：五号宋体10.5磅1行距
 \newcommand{\headfont}[1]{{\CJKfamily{simsun}\setfont{-5}{1}{#1}}}
 \newcommand{\footfont}[1]{{\setfont{-5}{1}{#1}}}
+% 落款日期：右端与空白日期“年　月　日”的右端对齐，填写后向左延伸，不会换行
+\newcommand{\iseedate}[1]{\makebox[\widthof{年\hspace{24bp}月\hspace{24bp}日}][r]{#1}}
 % 示例占位文字
 \newcommand{\sampletext}{{
 尝试写一点正文，用于测试。尝试写一点正文，用于测试。尝试写一点正文，用于测试。尝试写一点正文，用于测试。尝试写一点正文，用于测试。尝试写一点正文，用于测试。尝试写一点正文，用于测试。
